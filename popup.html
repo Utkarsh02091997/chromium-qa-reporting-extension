@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>QA Bug Reports</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 10px;
+      width: 350px;
+    }
+
+    img {
+      width: 100%;
+      margin: 5px 0;
+    }
+
+    .report {
+      border-bottom: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+    }
+
+    #jira-form {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #toggle-jira-btn {
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      padding: 6px 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Captured Issues</h3>
+  <div id="reports"></div>
+  <button id="export">Export CSV</button>
+  <button id="export-html">Export as HTML Report</button>
+  <button id="clear-all">Clear All Bugs</button>
+
+  <hr>
+
+  <button id="toggle-jira-btn">📎 Upload Report to Jira</button>
+  <div id="jira-form">
+    <input type="text" id="jira-summary" placeholder="Issue Title" style="width: 100%; margin-bottom: 5px;">
+    <textarea id="jira-description" placeholder="Issue Description" style="width: 100%; height: 60px;"></textarea>
+    <button id="upload-to-jira-html">Upload HTML to Jira</button>
+  </div>
+
+  <h4>Screen Recording</h4>
+  <button id="start-recording">Start Recording</button>
+  <!-- <button id="stop-recording" disabled>Stop Recording</button> -->
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

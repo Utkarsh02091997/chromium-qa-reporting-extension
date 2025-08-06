@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "QA Snipping Reporter",
+  "version": "1.0",
+  "description": "Capture UI bugs and export as CSV or screen recording",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "tabs",
+    "storage",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": ["<all_urls>", "https://api.openai.com/*"],
+  "optional_permissions": ["desktopCapture"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay.js",
+        "overlay.css",
+        "html2canvas.min.js",
+        "recorder.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "commands": {
+    "export-html": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Export QA Bug Report"
+    }
+  },
+
+  "icons": {
+    "128": "icon.png"
+  }
+}
